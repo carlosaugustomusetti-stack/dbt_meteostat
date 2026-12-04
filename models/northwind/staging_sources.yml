@@ -1,10 +1,12 @@
 version: 2
 sources:
     
-  - name: northwind_data
+  - name: northwind
     schema: northwind
     tables:
       - name: orders
       - name: order_details
       - name: products
       - name: categories
+
+
