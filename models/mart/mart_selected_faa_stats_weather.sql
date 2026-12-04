@@ -1,20 +1,20 @@
 WITH departures AS (
     SELECT origin AS faa, flight_date AS date
         ,COUNT(DISTINCT dest) AS nunique_to
-        ,COUNT() AS dep_planned
+        ,COUNT(*) AS dep_planned
         ,SUM(cancelled) AS dep_cancelled
         ,SUM(diverted) AS dep_diverted
-        ,COUNT() - SUM(cancelled) - SUM(diverted) AS dep_occurred
+        ,COUNT(*) - SUM(cancelled) - SUM(diverted) AS dep_occurred
     FROM {{ ref('prep_flights') }}
     GROUP BY origin, flight_date
 ),
 arrivals AS (
     SELECT dest AS faa, flight_date AS date
         ,COUNT(DISTINCT origin) AS nunique_from
-        ,COUNT() AS arr_planned
+        ,COUNT(*) AS arr_planned
         ,SUM(cancelled) AS arr_cancelled
         ,SUM(diverted) AS arr_diverted
-        ,COUNT() - SUM(cancelled) - SUM(diverted) AS arr_occurred
+        ,COUNT(*) - SUM(cancelled) - SUM(diverted) AS arr_occurred
     FROM {{ ref('prep_flights') }}
     GROUP BY dest, flight_date
 ),
