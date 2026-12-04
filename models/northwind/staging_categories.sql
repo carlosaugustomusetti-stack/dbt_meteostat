@@ -10,4 +10,3 @@ WITH source_data AS (
     --, picture
     FROM 
     source_data
-    ;

@@ -17,4 +17,3 @@ WITH source_data AS (
 --	, shippostalcode AS ship_postalcode
     , shipcountry AS ship_country
 FROM source_data
-;

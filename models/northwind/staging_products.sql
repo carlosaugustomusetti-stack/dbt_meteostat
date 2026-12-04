@@ -13,4 +13,3 @@ SELECT
     --, unitsonorder::INT AS units_on_order
     --, discontinued
 FROM source_data
-;

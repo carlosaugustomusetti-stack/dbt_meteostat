@@ -29,4 +29,3 @@ WITH orders AS (
 )
 SELECT * 
 FROM joined
-;
